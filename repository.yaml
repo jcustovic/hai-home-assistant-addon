@@ -1,0 +1,5 @@
+# Home Assistant add-on (app) repository. Add this repository's URL under
+# Settings -> Apps -> Install app -> (three dots) -> Repositories.
+name: HAI - Your home AI Agent
+url: https://github.com/jcustovic/hai-home-assistant-addon
+maintainer: jcustovic

@@ -1,0 +1,40 @@
+# Home Assistant add-on (app) definition. Keys: https://contributors.home-assistant.io/apps/reference/configuration/
+# It runs the published image of the HAI container (ghcr.io/jcustovic/hai-agent, built from the private
+# hai-agent repository): the Supervisor uses `version` as the image tag, so `version` here changes only after
+# that image has been published.
+name: HAI - Your home AI Agent
+version: "0.1.0"
+slug: hai_agent
+description: AI assistant for Home Assistant. Control your home in plain language, typed or by voice. Your home stays local.
+url: https://github.com/jcustovic/hai-home-assistant-addon
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/jcustovic/hai-agent
+
+startup: application
+boot: auto
+
+# The page inside Home Assistant (sidebar and "Open Web UI"). The pages use relative URLs, so the same
+# files work here and on the direct port below.
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:home-automation
+panel_title: HAI
+panel_admin: true
+
+# The direct port. The HAI integration (hai-home-assistant-integration) connects here, and so can a browser.
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: Web chat, setup page, and where the HAI integration connects
+
+watchdog: "http://[HOST]:[PORT:8099]/healthz"
+
+# Tell Home Assistant this add-on is running, so the HAI integration (domain hai_agent) is offered as
+# "discovered" with the address and chat password filled in.
+discovery:
+  - hai_agent
+
+# The data (settings, home model, history) is SQLite: stop the add-on for a consistent backup.
+backup: cold

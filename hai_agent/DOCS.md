@@ -1,0 +1,47 @@
+# HAI - Your home AI Agent
+
+Chat with your Home Assistant in plain language, typed or by voice. HAI runs here, on your own Home
+Assistant, talks to your home locally, and uses an AI model through your provider's service.
+
+## Before you start
+
+- A **ha-mcp** server for this Home Assistant (the *Home Assistant MCP Server* add-on or custom component).
+  It holds your Home Assistant access; this add-on never sees your Home Assistant token.
+- An **enrollment code** and an **address** from your provider.
+
+## First start
+
+1. Start the add-on, then choose **Open Web UI** (or the *HAI* entry in the sidebar).
+2. Enter your provider's address, the address of your ha-mcp, and the enrollment code. Press **Connect**.
+   For the ha-mcp add-on, copy the line *MCP Server URL* from its **Log** tab and put your Home Assistant's address
+   in place of `<home-assistant-ip>`. If ha-mcp moves or is reinstalled later, change the address under **Account →
+   Home Assistant (ha-mcp)**; no new code is needed.
+3. The page shows a **chat password once**. You don't need it inside Home Assistant (you are already logged
+   in there), only for the direct address on port 8099 and for the integration below. Lost it? Open the page in
+   Home Assistant → **Account** → **Reset chat password**: you get a new one, the old one stops working, and
+   nothing else changes.
+
+Then try *"Is the kitchen light on?"*
+
+## Use it from Assist (text or voice)
+
+Install the **HAI - Your home AI Agent** integration and restart Home Assistant. Once this add-on is set up and
+running, **Settings → Devices & services** shows it as **Discovered**: press **Add**, and that is all (this add-on
+gives Home Assistant its address and chat password, and updates them after a password reset). Then choose it as
+the conversation agent of a voice assistant.
+
+To add it by hand instead: install the integration ([open it in HACS](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jcustovic&repository=hai-home-assistant-integration&category=integration); repository `jcustovic/hai-home-assistant-integration`), restart Home Assistant,
+add it ([set it up](https://my.home-assistant.io/redirect/config_flow_start/?domain=hai_agent), or *Settings → Devices & services*), enter the address `http://<your Home Assistant address>:8099` and the chat password, and choose
+it as the conversation agent of a voice assistant. Leave Home Assistant's own "Control Home Assistant" off, and
+turn off "Prefer handling commands locally" if every command should go through HAI's safety checks.
+
+## Your data
+
+Settings, the model of your home, chat history and usage are stored in this add-on's data folder and are
+included in Home Assistant backups (the add-on is stopped for a moment while the backup is taken).
+**Uninstalling the add-on deletes this data.** To start over, use *Re-enroll* in the page header.
+
+## Network
+
+The add-on only makes outbound connections (to your provider, and to your ha-mcp). Port 8099 is open on
+your own network for the page and for the Home Assistant integration; nothing needs to be opened on your router.
