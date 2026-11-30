@@ -6,7 +6,9 @@ Assistant, talks to your home locally, and uses an AI model through your provide
 ## Before you start
 
 - A **ha-mcp** server for this Home Assistant (the *Home Assistant MCP Server* add-on or custom component).
-  It holds your Home Assistant access; this add-on never sees your Home Assistant token.
+  It holds your Home Assistant access; this add-on never sees your Home Assistant token. Version 9.3.0 or newer
+  is recommended: with an older one a diagnostic reading (a router's CPU temperature) can be listed with a room's
+  sensors.
 - An **enrollment code** and an **address** from your provider.
 
 ## First start
