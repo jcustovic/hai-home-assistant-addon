@@ -5,7 +5,7 @@
 [![Add this repository to my Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjcustovic%2Fhai-home-assistant-addon)
 
 An AI assistant for Home Assistant: control your home in plain language, typed or by voice, from its own page
-inside Home Assistant or from Assist. It asks before anything sensitive (unlocking, opening a garage door), and
+inside Home Assistant or from Assist. It asks before anything sensitive (unlocking, opening a garage door, switching on a hob or oven), and
 your home stays local: HAI talks to Home Assistant on your network through ha-mcp.
 
 ## Install

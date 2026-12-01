@@ -8,3 +8,8 @@
 - When ha-mcp stops answering, the assistant says so (in the chat and in Assist) and where to fix it, and the page shows a warning.
 - Account → **Home Assistant (ha-mcp)** changes the ha-mcp address without re-enrolling (for example after reinstalling ha-mcp).
 - The add-on announces itself to Home Assistant: the HAI integration appears as *Discovered*, with nothing to type, and follows a password reset by itself.
+- It asks before anything sensitive in all 24 official EU languages (unlocking, opening a garage or gate, router and power switches, smoke detectors), and before anything but switching off a hob, oven or stove.
+- Questions about the past: "when was the window last opened?", "how long was the heating on?" (up to a week back).
+- It goes by what you mean: the kind of thing you name, the room, and what you really use (counted on this device); when a room has nothing of that kind it says so. Home → Rooms & devices suggests device settings and diagnostics to hide; nothing is hidden without you.
+- Names that are new or still missing in your languages are translated automatically after a refresh, at most once a day within a monthly limit (Home → Languages, can be switched off).
+- ha-mcp 9.3.0 or newer is recommended: it tells a router's CPU temperature from a room's.
