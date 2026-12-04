@@ -13,5 +13,6 @@
 - It goes by what you mean: the kind of thing you name, the room, and what you really use (counted on this device); when a room has nothing of that kind it says so. Home → Rooms & devices suggests device settings and diagnostics to hide; nothing is hidden without you.
 - Names that are new or still missing in your languages are translated automatically after a refresh, at most once a day within a monthly limit (Home → Languages, can be switched off).
 - Support access: your provider can use the add-on's page for a limited time when you ask, with a notice and an end button; Account → *Allow support access* switches it off.
+- A Telegram bot, linked from Account → *Telegram*; a sensitive action is asked with Yes and No buttons first.
 - An Alexa skill, linked from Account → *Alexa* with a one-time code; unlocking and other sensitive actions are never done by voice.
 - ha-mcp 9.3.0 or newer is recommended: it tells a router's CPU temperature from a room's.

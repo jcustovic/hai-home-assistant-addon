@@ -48,9 +48,9 @@ Settings, the model of your home, chat history and usage are stored in this add-
 included in Home Assistant backups (the add-on is stopped for a moment while the backup is taken).
 **Uninstalling the add-on deletes this data.** To start over, use *Re-enroll* in the page header.
 
-## Support access and Alexa
+## Support access, Alexa and Telegram
 
-The add-on keeps one outbound connection to your provider (HAI Control). Through it your provider's support can use the add-on's page **for a limited time, only when you ask them to and they open it**: while it is open a notice at the top of every page says so and has a button to end it, and **Account → Allow support access** switches it off for good. The same connection carries the optional Alexa skill (**Account → Alexa** shows a code to link your Alexa account); sensitive actions such as unlocking are never done by voice.
+The add-on keeps one outbound connection to your provider (HAI Control). Through it your provider's support can use the add-on's page **for a limited time, only when you ask them to and they open it**: while it is open a notice at the top of every page says so and has a button to end it, and **Account → Connection → Allow support access** switches it off for good. The same connection carries the optional Alexa skill (**Account → Alexa & Telegram** shows a code to link your Alexa account); sensitive actions such as unlocking are never done by voice. It also carries the optional Telegram bot (the same page shows a link that connects a Telegram chat); there a sensitive action is asked with a Yes and a No button first.
 
 ## Network
 
