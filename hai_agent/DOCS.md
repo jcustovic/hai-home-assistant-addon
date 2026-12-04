@@ -48,6 +48,10 @@ Settings, the model of your home, chat history and usage are stored in this add-
 included in Home Assistant backups (the add-on is stopped for a moment while the backup is taken).
 **Uninstalling the add-on deletes this data.** To start over, use *Re-enroll* in the page header.
 
+## Support access and Alexa
+
+The add-on keeps one outbound connection to your provider (HAI Control). Through it your provider's support can use the add-on's page **for a limited time, only when you ask them to and they open it**: while it is open a notice at the top of every page says so and has a button to end it, and **Account → Allow support access** switches it off for good. The same connection carries the optional Alexa skill (**Account → Alexa** shows a code to link your Alexa account); sensitive actions such as unlocking are never done by voice.
+
 ## Network
 
 The add-on only makes outbound connections (to your provider, and to your ha-mcp). Port 8099 is open on
