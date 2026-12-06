@@ -14,5 +14,6 @@
 - Names that are new or still missing in your languages are translated automatically after a refresh, at most once a day within a monthly limit (Home → Languages, can be switched off).
 - Support access: your provider can use the add-on's page for a limited time when you ask, with a notice and an end button; Account → *Allow support access* switches it off.
 - A Telegram bot, linked from Account → *Telegram*; a sensitive action is asked with Yes and No buttons first.
+- A PWA (an installable chat page for your phone), linked from Account → *PWA* with a one-time code: type or speak to HAI from anywhere, answers read aloud, a sensitive action asked with Yes and No buttons first; German, English and Croatian.
 - An Alexa skill, linked from Account → *Alexa* with a one-time code; unlocking and other sensitive actions are never done by voice.
 - ha-mcp 9.3.0 or newer is recommended: it tells a router's CPU temperature from a room's.
