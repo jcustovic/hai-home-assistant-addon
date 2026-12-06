@@ -42,6 +42,10 @@ can call it with `conversation.process`, keep the answer, and branch on it (for 
 Answer only true or false"). It only looks and answers: it cannot change anything. If the message names the automation,
 it may read that automation's latest run. See the onboarding guide of the project for an example.
 
+## Pictures from your cameras
+
+Ask for one in the chat page, the PWA or Telegram: *"show me the garden camera"*. HAI takes one snapshot and shows it under the answer; the AI model never sees it and nothing is kept. Switch it off under **Account → Settings**, or for one camera under **Home** (on the camera). Assist shows text only, so ask there for the picture in one of the other places.
+
 ## Your data
 
 Settings, the model of your home, chat history and usage are stored in this add-on's data folder and are
