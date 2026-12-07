@@ -44,7 +44,7 @@ it may read that automation's latest run. See the onboarding guide of the projec
 
 ## Pictures from your cameras
 
-Ask for one in the chat page, the PWA or Telegram: *"show me the garden camera"*. HAI takes one snapshot and shows it under the answer; the AI model never sees it and nothing is kept. Switch it off under **Account → Settings**, or for one camera under **Home** (on the camera). Assist shows text only, so ask there for the picture in one of the other places.
+Ask for one in the chat page, the PWA or Telegram: *"show me the garden camera"*. HAI takes one snapshot and shows it under the answer; the AI model never sees it. The picture is kept on your own device (in the add-on's data for this page, and on your phone for the PWA) so it is still there when you reopen the chat; it is removed when you delete the conversation. Your provider never stores it. Switch it off under **Account → Settings**, or for one camera under **Home** (on the camera). Assist shows text only, so ask there for the picture in one of the other places.
 
 ## What the AI knows about your home
 
