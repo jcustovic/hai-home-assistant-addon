@@ -46,6 +46,38 @@ it may read that automation's latest run. See the onboarding guide of the projec
 
 Ask for one in the chat page, the PWA or Telegram: *"show me the garden camera"*. HAI takes one snapshot and shows it under the answer; the AI model never sees it and nothing is kept. Switch it off under **Account → Settings**, or for one camera under **Home** (on the camera). Assist shows text only, so ask there for the picture in one of the other places.
 
+## What the AI knows about your home
+
+Every new chat starts with a summary made on your device from what it knows: your rooms by floor with the things you control in each, what each room measures and detects, your people, cameras, energy meters and the facts you share. Under **Home → What the AI knows** you see exactly what it is, and choose its size with a slider (up to 3,000 words; 1,200 by default) and a **Regenerate** button. A bigger summary describes more of your home and costs more with every message, because it is sent with each one; a home that needs fewer words uses fewer. What does not fit is added to the messages it is about, and the AI looks up anything else.
+
+## Your own AI model (advanced)
+
+Instead of the model your provider gives you, HAI can use **a model you run yourself** (a local LLM) or your own account with an AI company. It is under **Account → Settings → Your own model**. This is for people who are comfortable running a model server; **there is no guarantee about the quality of the answers**, and a small model may misunderstand, be slow or fail to use the home's tools. Your provider's model stays the easy choice.
+
+**What your model must offer.** HAI speaks one interface to every model, and yours has to speak it too:
+
+1. **An OpenAI-compatible chat API.** You enter the *base address*; HAI calls `POST <address>/chat/completions` on it. Usual addresses (change the host to the machine that runs it, and use that machine's network address, not `localhost`, unless it runs inside this very container):
+   - Ollama: `http://<host>:11434/v1`
+   - LM Studio: `http://<host>:1234/v1` (turn on *Serve on local network*)
+   - vLLM and llama.cpp's `llama-server`: `http://<host>:8000/v1`, or `:8080/v1` for `llama-server`
+   - your own cloud account: the address the company gives for its OpenAI-compatible API, with your key
+2. **Tool calling** (the OpenAI `tools` field, and `tool_calls` in the answer). The assistant switches and reads things only through tools, so a model that does not support them cannot work. Choose a model that says it supports tools or function calling.
+3. **A context window of at least 16,000 tokens.** One of HAI's requests is about 15,000 tokens. **Ollama's default is 4,096 and cuts the start of a request off without an error**: set `OLLAMA_CONTEXT_LENGTH=16384` (or `num_ctx` in a Modelfile) and restart it. In LM Studio raise *Context Length* when you load the model.
+4. **The `usage` field** (token counts) in the answer. Streaming is used when the server offers it, otherwise the whole answer is read at once.
+5. **The model name** exactly as your server lists it (for Ollama, as `ollama list` shows it, for example `qwen3:14b`), and an **API key** only if your server asks for one. Plain `http://` is fine on your home network.
+
+**Try it first.** Fill in the address, the model and, if needed, the key, and press **Test**. It sends three small requests with made-up text (nothing about your home): does it answer in the expected format, does it call a tool, and is the context large enough. It says in plain words what is wrong and how to fix it. A large model on a modest machine can need a minute or more, the first time while it loads. Then switch **Use my own model** on; it applies from the next message.
+
+**What changes while it is on**
+- Every model call (chat, AI suggestions and the translation of names) goes to your model. Nothing is sent to your provider's AI service.
+- **The Builder** (only if your provider enabled it) always uses your provider's Builder model for now, whatever you choose here. Using your own model there may come later.
+- There is no budget, no cap and no cost on the page, only token counts.
+- Your provider (HAI Control) is told only that you use your own model, nothing else: the address, key and model name stay in this add-on's data folder.
+- **Safety stays in HAI's code, not in the model.** A weak model cannot unlock a door, open the garage or switch on a hob without your Yes.
+- If it is switched off, too slow or unreachable, the assistant says so plainly. Alexa answers within a few seconds, so a slow local model will often make Alexa say it is still working; ask "what happened" afterwards.
+
+Where to read more: the **Test** result, the ⓘ next to *Your own model* on that page, and this section.
+
 ## Your data
 
 Settings, the model of your home, chat history and usage are stored in this add-on's data folder and are
