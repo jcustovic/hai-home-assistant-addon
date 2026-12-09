@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0b1
+
+The first beta. From now on each release has a new version, so Home Assistant offers the update by itself (an install of the earlier test version 0.1.0 has to be reinstalled once).
 
 - First add-on release: HAI as a Home Assistant add-on, with the page inside Home Assistant (ingress) and on port 8099.
 - Inside Home Assistant the page asks for no chat password (you are already logged in there).
