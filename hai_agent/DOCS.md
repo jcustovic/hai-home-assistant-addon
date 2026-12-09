@@ -1,100 +1,187 @@
 # HAI - Your home AI Agent
 
-Chat with your Home Assistant in plain language, typed or by voice. HAI runs here, on your own Home
-Assistant, talks to your home locally, and uses an AI model through your provider's service.
+Talk to your Home Assistant in plain language, typed or spoken, in your own language. HAI runs here, on your own
+Home Assistant, reaches your home locally through ha-mcp, and uses an AI model through your provider. It **asks you
+first** before anything sensitive, and nothing changes in your home without a clear yes.
 
 ## Before you start
 
-- A **ha-mcp** server for this Home Assistant (the *Home Assistant MCP Server* add-on or custom component).
-  It holds your Home Assistant access; this add-on never sees your Home Assistant token. Version 9.3.0 or newer
-  is recommended: with an older one a diagnostic reading (a router's CPU temperature) can be listed with a room's
-  sensors.
+- **ha-mcp** for this Home Assistant (the *Home Assistant MCP Server* add-on or custom component); **9.3.0 or newer**
+  is recommended (older ones lack the history and can mix diagnostics into a room's readings). It holds your Home
+  Assistant access; HAI never sees your Home Assistant token.
 - An **enrollment code** and an **address** from your provider.
 
 ## First start
 
-1. Start the add-on, then choose **Open Web UI** (or the *HAI* entry in the sidebar).
-2. Enter your provider's address, the address of your ha-mcp, and the enrollment code. Press **Connect**.
-   For the ha-mcp add-on, copy the line *MCP Server URL* from its **Log** tab and put your Home Assistant's address
-   in place of `<home-assistant-ip>`. If ha-mcp moves or is reinstalled later, change the address under **Account →
-   Home Assistant (ha-mcp)**; no new code is needed.
-3. The page shows a **chat password once**. You don't need it inside Home Assistant (you are already logged
-   in there), only for the direct address on port 8099 and for the integration below. Lost it? Open the page in
-   Home Assistant → **Account** → **Reset chat password**: you get a new one, the old one stops working, and
-   nothing else changes.
+1. Start the add-on and choose **Open Web UI** (or **HAI** in the sidebar).
+2. Enter your provider's address, your ha-mcp address and the enrollment code, then press **Connect**. For the ha-mcp
+   add-on, copy the *MCP Server URL* line from its **Log** tab and put your Home Assistant's address in place of
+   `<home-assistant-ip>`.
+3. The page shows a **chat password once**. Inside Home Assistant you never need it; keep it for the Assist
+   integration added by hand and for the direct address on port 8099. Lost it? **Account → Reset chat password**.
 
-Then try *"Is the kitchen light on?"*
+Then ask: *"Is the kitchen light on?"*
 
-## Use it from Assist (text or voice)
+## What you can ask
 
-Install the **HAI - Your home AI Agent** integration and restart Home Assistant. Once this add-on is set up and
-running, **Settings → Devices & services** shows it as **Discovered**: press **Add**, and that is all (this add-on
-gives Home Assistant its address and chat password, and updates them after a password reset). Then choose it as
-the conversation agent of a voice assistant.
+| Area | Examples |
+|---|---|
+| **Control** | *"Turn off all the lights downstairs"* · *"Set the bedroom to 21 degrees"* · *"Close the living room blinds halfway"* · *"Pokreni usisavač"* |
+| **What's going on** | *"Which windows are open?"* · *"Who is home?"* · *"What's the temperature in the kids' room?"* |
+| **The past, and why** | *"When was the front door last opened?"* · *"How long was the heating on today?"* · *"Why did the hall light come on?"* · *"Why didn't the garden watering run?"* |
+| **Energy** | *"How much electricity did we use this month?"* · *"Which device used the most today?"* |
+| **Trends** | *"How warm was the living room last month, week by week?"* · *"Average bathroom humidity since September"* |
+| **Weather and calendar** | *"Will it rain tomorrow?"* · *"What was the weather like yesterday?"* · *"What's on today?"* · *"When is the next rubbish collection?"* |
+| **Lists** | *"Add milk and eggs to the shopping list"* · *"What's on my to-do list?"* · *"Mark the milk done"* · *"Remove eggs"* (asks first) |
+| **Timers and messages** | *"Set a 10-minute timer and tell me on my phone"* · *"Remind me at 10pm to lock up"* · *"Send a notification to my phone: bins go out tomorrow"* |
+| **Checks and reports** | *"Remind me in 10 minutes if the oven is still on"* · *"Every Monday at 9am tell me if the bins aren't out"* · *"In 20 seconds tell me who is home"* · *"Every day at 4pm tell me how much electricity we used"* |
+| **Health** | *"Is anything broken?"* · *"Which batteries are low?"* · *"Are there any updates waiting?"* |
+| **Cameras** | *"Show me the garden camera"* · *"Pokaži mi ulazna vrata"* |
+| **Remember** | *"Remember that Anna is my wife"* · *"The office is the small room upstairs"* |
 
-To add it by hand instead: install the integration ([open it in HACS](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jcustovic&repository=hai-home-assistant-integration&category=integration); repository `jcustovic/hai-home-assistant-integration`), restart Home Assistant,
-add it ([set it up](https://my.home-assistant.io/redirect/config_flow_start/?domain=hai_agent), or *Settings → Devices & services*), enter the address `http://<your Home Assistant address>:8099` and the chat password, and choose
-it as the conversation agent of a voice assistant. Leave Home Assistant's own "Control Home Assistant" off, and
-turn off "Prefer handling commands locally" if every command should go through HAI's safety checks.
+**It asks first** before unlocking, disarming an alarm, opening a garage, gate or door, switching anything that
+sounds like a router, internet or power, disabling an automation, doing anything to a hob, oven or stove except
+switching it off, sending a message to someone else, and removing a list item. On the page, in the PWA and in
+Telegram you press **Yes** or **No**; in Assist you say *"yes"* (or *"da"*, *"ja"*, *"oui"*…). Five minutes without
+an answer cancels it. It **never** restarts Home Assistant, installs updates or runs shell commands.
 
-**From an automation:** the integration also adds a second agent, **HAI - Your home AI Agent Read only**. An automation
-can call it with `conversation.process`, keep the answer, and branch on it (for example "should we close the window?
-Answer only true or false"). It only looks and answers: it cannot change anything. If the message names the automation,
-it may read that automation's latest run. See the onboarding guide of the project for an example.
+**Languages.** HAI answers in the language you write in. The questions and confirmations it writes itself are in all
+24 official EU languages.
 
-**HAI's status as sensors:** the integration also shows, on the **HAI** device, whether HAI is connected to your provider and can reach Home Assistant, your budget (in HAI credits), the chat model and today's commands; with Builder (PRO) enabled, a **HAI Builder (PRO)** device shows its budget, jobs and the drafts waiting for your approval. Read only; use them on a dashboard or in an automation.
+**Good to know**
+- A **timer's finish message** and **repeating reminders** need a one-time setup that only **Builder (PRO)** can make:
+  HAI offers a button for it when Builder is on, and says so when it is not.
+- A scheduled check can only **look and notify**; it never switches anything. You confirm its plan first.
+- **Camera pictures** are never seen by the AI. On the page, in the PWA and in Telegram they show under the answer;
+  in Assist and on Alexa HAI says the picture is on the HAI page under **History**. Switch pictures off under
+  **Account → Settings**, or for one camera under **Home**.
+- Answers on the page and in the PWA show **bold**, lists and links. Check where a link goes before you open it.
 
-## Lists, trends and updates
+## The page
 
-*"Add milk to the shopping list"*, *"what's on my to-do list?"*, *"mark the milk done"*: HAI reads and changes the to-do lists you already have in Home Assistant; it never creates one, and **removing an item asks you first**. *"How warm was the living room last month, week by week?"* reads Home Assistant's long-term statistics. *"Are there any updates?"* lists what Home Assistant has waiting; HAI cannot install updates.
+| Tab | What it is for |
+|---|---|
+| **Chat** | Your conversations on the side; each step HAI takes is shown while it works. An hour without a message and HAI forgets the conversation (it says so). |
+| **History** | Every command, with what started it (chat, Assist, an automation by name, Telegram, PWA, Alexa), what it cost and what was sent about your home. |
+| **Home** | Your rooms, devices and facts. Give something a nickname, fix its room, or hide it from the AI. **What the AI knows** shows the exact summary sent at the start of a chat; its size is a slider (a bigger one costs more with every message). |
+| **Reminders** | Your scheduled checks and reports: when each runs next, what happened last time, **Cancel**. |
+| **Builder** | Builder (PRO), when your provider has enabled it (below). |
+| **Account** | Your budget, linking your phone, Telegram and Alexa, support access, settings. |
 
-## Pictures from your cameras
+## Builder (PRO)
 
-Ask for one in the chat page, the PWA or Telegram: *"show me the garden camera"*. HAI takes one snapshot and shows it under the answer; the AI model never sees it. The picture is kept on your own device (in the add-on's data for this page, and on your phone for the PWA) so it is still there when you reopen the chat; it is removed when you delete the conversation. Your provider never stores it. Switch it off under **Account → Settings**, or for one camera under **Home** (on the camera). Assist shows only words: there HAI says which camera it took and that the picture is on this page, under **History**.
+When your provider enables it, a smarter model builds things in Home Assistant for you. It has its own budget.
 
-## What the AI knows about your home
+- *"Create an automation that turns on the hall light when the front door opens after sunset"*
+- *"Make a dashboard for the kitchen with the lights, the oven and the temperature"*
+- *"Add a script that turns everything off when we leave"*
+- *"Save how the living room is now as a scene called Movie night"*
+- *"Why does my garage automation fire twice?"*
 
-Every new chat starts with a summary made on your device from what it knows: your rooms by floor with the things you control in each, what each room measures and detects, your people, cameras, energy meters and the facts you share. Under **Home → What the AI knows** you see exactly what it is, and choose its size with a slider (up to 3,000 words; 1,200 by default) and a **Regenerate** button. A bigger summary describes more of your home and costs more with every message, because it is sent with each one; a home that needs fewer words uses fewer. What does not fit is added to the messages it is about, and the AI looks up anything else.
+It **only proposes**: you see a preview of exactly what would change, and nothing is saved until you press
+**Approve**. What it made is labelled *HAI* in Home Assistant and can be undone or restored from the Builder tab.
+It never touches custom cards, blueprints, integrations or devices.
+
+## In Home Assistant
+
+**Assist (text or voice).** Install the **HAI - Your home AI Agent** integration
+([open it in HACS](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jcustovic&repository=hai-home-assistant-integration&category=integration))
+and restart Home Assistant. **Settings → Devices & services** shows it as **Discovered**: press **Add**, with nothing
+to type. Then choose it as the conversation agent of a voice assistant. Leave *Control Home Assistant* off, and turn
+off *Prefer handling commands locally* so every command goes through HAI's safety checks.
+
+**Automations.** The integration adds a second agent, **HAI - Your home AI Agent Read only**: it looks and answers,
+and can never change anything. Ask it, then act on the answer:
+
+```yaml
+actions:
+  - action: conversation.process
+    data:
+      agent_id: conversation.hai_your_home_ai_agent_read_only
+      text: >-
+        The bedroom window has been open for 30 minutes and it is
+        {{ states('sensor.outside_temperature') }} degrees outside.
+        Should we close it? Answer only true or false.
+    response_variable: answer
+  - if:
+      - condition: template
+        value_template: "{{ answer.response.speech.plain.speech | trim | lower == 'true' }}"
+    then:
+      - action: cover.close_cover
+        target:
+          entity_id: cover.bedroom_window
+```
+
+Treat anything but a clear *true* as false. Your provider limits how often one automation may ask (by default 12 times
+an hour and 50 a day); **Account** shows the counts.
+
+**HAI's status as sensors.** The **HAI** device shows, read only and updated every minute: *Connected to HAI Control*,
+*Home Assistant reachable*, *Support access open*, *Budget used* (%), *Spent this period* and *Remaining budget* (in
+credits), *Chat model*, *Commands today*, *Failed commands today* and *Last command*. With Builder (PRO) on, a **HAI
+Builder (PRO)** device adds *Builder ready*, *Job running*, its budget, *Proposals waiting for approval* and *Jobs in
+the last 24 hours*. For example, a warning before the budget runs out (check the entity id on the device):
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.hai_your_home_ai_agent_budget_used
+    above: 80
+actions:
+  - action: notify.notify
+    data:
+      message: "HAI has used {{ states('sensor.hai_your_home_ai_agent_budget_used') }}% of this month's budget."
+```
+
+## On your phone, Telegram and Alexa
+
+All three are optional and linked under **Account → Alexa, Telegram & PWA**; nothing is opened on your router.
+
+- **The PWA**: a chat app for your phone's home screen. Open the address shown there **on the phone** (Safari on an
+  iPhone), add it to the home screen and enter the code. Type or speak; answers can be read aloud with your phone's
+  own voice. If read-aloud stops on Android, HAI shows how to fix it (force-stop Chrome).
+- **Telegram**: open the link shown there; sensitive actions get Yes and No buttons. `/new` starts a new conversation.
+- **Alexa**: link the skill with the code shown there. Sensitive actions are never done by voice, because anyone in
+  the room could say "yes".
+
+In the PWA and Telegram you can choose **who you are** (a Home Assistant person) for each linked device, so *"tell me
+when the timer ends"* goes to your own phone without asking which one. That choice stays on this add-on.
 
 ## Your own AI model (advanced)
 
-Instead of the model your provider gives you, HAI can use **a model you run yourself** (a local LLM) or your own account with an AI company. It is under **Account → Settings → Your own model**. This is for people who are comfortable running a model server; **there is no guarantee about the quality of the answers**, and a small model may misunderstand, be slow or fail to use the home's tools. Your provider's model stays the easy choice.
+Instead of your provider's model, HAI can use **a model you run** (Ollama, LM Studio, vLLM, llama.cpp) or your own
+cloud account: **Account → Settings → Your own model**. It needs an OpenAI-compatible API (for Ollama
+`http://<host>:11434/v1`), **tool calling**, and a **context of at least 16,000 tokens** (Ollama's default of 4,096
+silently cuts requests: set `OLLAMA_CONTEXT_LENGTH=16384`). Press **Test** before you switch it on: it says in plain
+words what is missing. While it is on, nothing goes to your provider's AI, there is no budget, and HAI's safety rules
+still apply; your provider learns only that you use your own model. **No guarantee about the quality of the answers**,
+and a slow model makes Alexa say "still working". The Builder keeps your provider's model for now.
 
-**What your model must offer.** HAI speaks one interface to every model, and yours has to speak it too:
+## Privacy and your data
 
-1. **An OpenAI-compatible chat API.** You enter the *base address*; HAI calls `POST <address>/chat/completions` on it. Usual addresses (change the host to the machine that runs it, and use that machine's network address, not `localhost`, unless it runs inside this very container):
-   - Ollama: `http://<host>:11434/v1`
-   - LM Studio: `http://<host>:1234/v1` (turn on *Serve on local network*)
-   - vLLM and llama.cpp's `llama-server`: `http://<host>:8000/v1`, or `:8080/v1` for `llama-server`
-   - your own cloud account: the address the company gives for its OpenAI-compatible API, with your key
-2. **Tool calling** (the OpenAI `tools` field, and `tool_calls` in the answer). The assistant switches and reads things only through tools, so a model that does not support them cannot work. Choose a model that says it supports tools or function calling.
-3. **A context window of at least 16,000 tokens.** One of HAI's requests is about 15,000 tokens. **Ollama's default is 4,096 and cuts the start of a request off without an error**: set `OLLAMA_CONTEXT_LENGTH=16384` (or `num_ctx` in a Modelfile) and restart it. In LM Studio raise *Context Length* when you load the model.
-4. **The `usage` field** (token counts) in the answer. Streaming is used when the server offers it, otherwise the whole answer is read at once.
-5. **The model name** exactly as your server lists it (for Ollama, as `ollama list` shows it, for example `qwen3:14b`), and an **API key** only if your server asks for one. Plain `http://` is fine on your home network.
-
-**Try it first.** Fill in the address, the model and, if needed, the key, and press **Test**. It sends three small requests with made-up text (nothing about your home): does it answer in the expected format, does it call a tool, and is the context large enough. It says in plain words what is wrong and how to fix it. A large model on a modest machine can need a minute or more, the first time while it loads. Then switch **Use my own model** on; it applies from the next message.
-
-**What changes while it is on**
-- Every model call (chat, AI suggestions and the translation of names) goes to your model. Nothing is sent to your provider's AI service.
-- **The Builder** (only if your provider enabled it) always uses your provider's Builder model for now, whatever you choose here. Using your own model there may come later.
-- There is no budget, no cap and no cost on the page, only token counts.
-- Your provider (HAI Control) is told only that you use your own model, nothing else: the address, key and model name stay in this add-on's data folder.
-- **Safety stays in HAI's code, not in the model.** A weak model cannot unlock a door, open the garage or switch on a hob without your Yes.
-- If it is switched off, too slow or unreachable, the assistant says so plainly. Alexa answers within a few seconds, so a slow local model will often make Alexa say it is still working; ask "what happened" afterwards.
-
-Where to read more: the **Test** result, the ⓘ next to *Your own model* on that page, and this section.
-
-## Your data
-
-Settings, the model of your home, chat history and usage are stored in this add-on's data folder and are
-included in Home Assistant backups (the add-on is stopped for a moment while the backup is taken).
-**Uninstalling the add-on deletes this data.** To start over, use *Re-enroll* in the page header.
-
-## Support access, Alexa, Telegram and the PWA
-
-The add-on keeps one outbound connection to your provider (HAI Control). Through it your provider's support can use the add-on's page **for a limited time, only when you ask them to and they open it**: while it is open a notice at the top of every page says so and has a button to end it, and **Account → Connection → Allow support access** switches it off for good. The same connection carries the optional Alexa skill (**Account → Alexa, Telegram & PWA** shows a code to link your Alexa account); sensitive actions such as unlocking are never done by voice. It also carries the optional Telegram bot (the same page shows a link that connects a Telegram chat); there a sensitive action is asked with a Yes and a No button first. And it carries the optional PWA, an installable chat page for your phone: **Account → Alexa, Telegram & PWA → PWA** shows a code and an address to open **on your phone** (in Safari on an iPhone), add to the home screen and link there. It takes typed or spoken messages and can read answers aloud, using your phone's own speech (the phone's recogniser may send audio to its maker; HAI never receives audio); a sensitive action is asked with Yes and No buttons first.
+- **Stays here:** your Home Assistant access, the full model of your home, chat history, camera pictures on the page,
+  the usage log, and facts you mark as not shared. All of it is in this add-on's data folder and in Home Assistant
+  backups. **Uninstalling the add-on deletes it.**
+- **Goes to the AI provider:** your messages, a short summary of your home at the start of each chat, the devices and
+  facts a message is about with their current state (never tokens or picture addresses). **Home → What the AI knows**
+  shows exactly what.
+- **Passes through your provider (HAI Control), never stored:** Alexa, Telegram and PWA messages on their way, and the
+  pages your provider's support sees while **support access** is open. Support access is only possible while you allow
+  it (**Account → Connection → Allow support access**); a notice with an end button shows while it is open.
+- **Outside HAI:** Telegram keeps the messages and photos it is sent; Amazon keeps what you say to Alexa; your phone's
+  speech recognition may send audio to its maker. HAI never receives audio.
 
 ## Network
 
-The add-on only makes outbound connections (to your provider, and to your ha-mcp). Port 8099 is open on
-your own network for the page and for the Home Assistant integration; nothing needs to be opened on your router.
+Only outbound connections: to your provider and to ha-mcp. Port 8099 is open on your own network, for the page and the
+Assist integration. Nothing needs to be opened on your router.
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| *"I can't reach Home Assistant right now"* | ha-mcp is stopped or moved. If it moved or was reinstalled, enter its new address under **Account → Home Assistant (ha-mcp)**; no new code is needed. |
+| *"I couldn't find a matching device"* | Use the name it has in Home Assistant, or give it a nickname under **Home**. New devices arrive within 15 minutes, or press **Refresh** on Home. |
+| *"Problem: daily limit …"* or *"rate limit …"* under an answer | The AI model is busy or its quota is used up; the message says when to try again. |
+| Your budget is used up | HAI says so and stops until the next period. Ask your provider. |
+| Assist asks for the password again | The chat password was reset. With this add-on Home Assistant takes the new one by itself; otherwise enter it under **Settings → Devices & services**. |
+| The integration's sensors are missing | Update the add-on and the integration, then restart Home Assistant. |

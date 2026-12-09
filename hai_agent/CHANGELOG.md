@@ -14,12 +14,18 @@
 - Names that are new or still missing in your languages are translated automatically after a refresh, at most once a day within a monthly limit (Home → Languages, can be switched off).
 - Support access: your provider can use the add-on's page for a limited time when you ask, with a notice and an end button; Account → *Allow support access* switches it off.
 - A Telegram bot, linked from Account → *Telegram*; a sensitive action is asked with Yes and No buttons first. `/new` (or the bot's menu) starts a new conversation, and the first message after HAI has forgotten the chat does too.
-- Pictures from your cameras: "show me the garden" gives a snapshot on the page, in the PWA and in Telegram. The AI never sees the picture and nothing is kept; switch it off under Account → Settings, or per camera under Home.
+- Pictures from your cameras: "show me the garden" gives a snapshot on the page, in the PWA and in Telegram; in Assist and on Alexa HAI says it is on the page under History. The AI never sees the picture; it is kept only on your own device. Switch it off under Account → Settings, or per camera under Home.
 - Energy questions in one step: "how much power did the fridge use this month?", "which device used the most today?".
-- A question about a sensitive action, and its answer, are in your language (German, English or Croatian; others in English for now).
+- A question about a sensitive action, and its answer, are in your language: all 24 official EU languages.
 - A PWA (an installable chat page for your phone), linked from Account → *PWA* with a one-time code: type or speak to HAI from anywhere, answers read aloud, a sensitive action asked with Yes and No buttons first; an iPhone look and an Android look; German, English and Croatian. On an iPhone's installed app speaking is not reliable yet: use the keyboard's own microphone.
 - An Alexa skill, linked from Account → *Alexa* with a one-time code; unlocking and other sensitive actions are never done by voice.
 - ha-mcp 9.3.0 or newer is recommended: it tells a router's CPU temperature from a room's.
 - Advanced: use **your own AI model** (a local LLM such as Ollama, LM Studio, vLLM or llama.cpp, or your own cloud account) under Account → Settings, with a **Test** button and a description of what the model must offer; see the documentation. No guarantee about the quality of the answers.
 - The chat page has your conversations on the side (like other assistants), suggestions on the empty page and a tidier bar; History's button on a Builder command opens the job in the Builder tab.
 - The summary the AI starts every chat with now describes your rooms by floor with their devices, what each room measures and detects, your people, cameras, energy meters and your facts; you choose its size (up to 3,000 words) with a slider and a *Regenerate* button under Home → What the AI knows.
+- Questions about what happened and why (Home Assistant's logbook and an automation's last run), the weather, your calendars, and "is anything broken?" with low batteries and pending updates.
+- Timers, a notification now, reminders that check something on a schedule and only tell you when it matters, and reports ("every day at 4pm tell me how much electricity we used"), with their own **Reminders** tab.
+- Shopping and to-do lists: add, tick off and remove items (removing asks first); trends over weeks and months from Home Assistant's long-term statistics.
+- With the integration, HAI's status as sensors on the **HAI** device (connection, budget in credits, model, today's commands) and, with Builder (PRO), on a **HAI Builder (PRO)** device.
+- Answers on the page and in the PWA show bold, lists and links.
+- The documentation has been rewritten, with examples of what to ask.
