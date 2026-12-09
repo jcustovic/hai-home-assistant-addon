@@ -42,6 +42,8 @@ can call it with `conversation.process`, keep the answer, and branch on it (for 
 Answer only true or false"). It only looks and answers: it cannot change anything. If the message names the automation,
 it may read that automation's latest run. See the onboarding guide of the project for an example.
 
+**HAI's status as sensors:** the integration also shows, on the **HAI** device, whether HAI is connected to your provider and can reach Home Assistant, your budget (in HAI credits), the chat model and today's commands; with Builder (PRO) enabled, a **HAI Builder (PRO)** device shows its budget, jobs and the drafts waiting for your approval. Read only; use them on a dashboard or in an automation.
+
 ## Lists, trends and updates
 
 *"Add milk to the shopping list"*, *"what's on my to-do list?"*, *"mark the milk done"*: HAI reads and changes the to-do lists you already have in Home Assistant; it never creates one, and **removing an item asks you first**. *"How warm was the living room last month, week by week?"* reads Home Assistant's long-term statistics. *"Are there any updates?"* lists what Home Assistant has waiting; HAI cannot install updates.
