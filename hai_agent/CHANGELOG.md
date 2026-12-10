@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0b2
+
+- **Notifications on your phone from the HAI app.** In the HAI app's menu, switch on *Notifications*: HAI can then tell you there when a timer is up, a reminder fires, or when you ask ("send a notification to the HAI app: …"). Something you write in the app with no device named comes back to it. In Account, next to a linked phone, *HAI app on this phone* can be the person's default device. The words are encrypted to your phone and never stored by your provider. Your provider has to have it set up; on an iPhone it works in the installed app.
+- Support access: the notice no longer makes the page scroll, and the support agent is not shown an *End support access* button they cannot use (they close it from their side).
+
 ## 0.1.0b1
 
 The first beta. From now on each release has a new version, so Home Assistant offers the update by itself (an install of the earlier test version 0.1.0 has to be reinstalled once).
