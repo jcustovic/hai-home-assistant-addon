@@ -157,7 +157,10 @@ All three are optional and linked under **Account → Integrations**; nothing is
 
 - **The PWA**: a chat app for your phone's home screen. Open the address shown there **on the phone** (Safari on an
   iPhone), add it to the home screen and enter the code. Type or speak; answers can be read aloud with your phone's
-  own voice. If read-aloud stops on Android, HAI shows how to fix it (force-stop Chrome).
+  own voice. If read-aloud stops on Android, HAI shows how to fix it (force-stop Chrome). With the Builder, tick
+  *Also allow Builder (PRO)* when you link a phone (off by default; a switch per phone afterwards) and the app gets
+  *Chat | Builder*: start jobs and approve new things and changes to what the Builder made; deleting, your own
+  automations and dashboards are approved here, on the Builder tab.
 - **Telegram**: open the link shown there; sensitive actions get Yes and No buttons. `/new` starts a new conversation.
 - **Alexa**: link the skill with the code shown there. Sensitive actions are never done by voice, because anyone in
   the room could say "yes".
