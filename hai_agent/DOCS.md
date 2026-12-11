@@ -32,6 +32,7 @@ Then ask: *"Is the kitchen light on?"*
 | **The past, and why** | *"When was the front door last opened?"* · *"How long was the heating on today?"* · *"Why did the hall light come on?"* · *"Why didn't the garden watering run?"* |
 | **Energy** | *"How much electricity did we use this month?"* · *"Which device used the most today?"* |
 | **Trends** | *"How warm was the living room last month, week by week?"* · *"Average bathroom humidity since September"* |
+| **Who is where** | *"Is Dora at work?"* · *"Who is at home?"* · *"Where is everyone?"* |
 | **Weather and calendar** | *"Will it rain tomorrow?"* · *"What was the weather like yesterday?"* · *"What's on today?"* · *"When is the next rubbish collection?"* |
 | **Lists** | *"Add milk and eggs to the shopping list"* · *"What's on my to-do list?"* · *"Mark the milk done"* · *"Remove eggs"* (asks first) |
 | **Timers and messages** | *"Set a 10-minute timer and tell me on my phone"* · *"Remind me at 10pm to lock up"* · *"Send a notification to my phone: bins go out tomorrow"* |
@@ -74,6 +75,13 @@ refusing to block a device's internet, for example), HAI tells you: *"did not ch
 | **Builder** | Builder (PRO), when your provider has enabled it (below). |
 | **Account** | Your budget; **Integrations** (Assist, your phone, Telegram and Alexa); the connection and support access; settings. |
 
+## Support in your Home Assistant
+
+Support can also use your own Home Assistant, but only if you switch on **Account → Connection → Allow support to use my
+Home Assistant** before they start (it is off by default, only you can switch it on, and it ends with their session). Give them a
+temporary Home Assistant user and delete it afterwards. HAI guesses where Home Assistant is, shows it and tests it; you can set it
+yourself on the same card (the field is saved in the add-on's data, so it needs no add-on option).
+
 ## Builder (PRO)
 
 When your provider enables it, a smarter model builds things in Home Assistant for you. It has its own budget.
@@ -82,6 +90,8 @@ When your provider enables it, a smarter model builds things in Home Assistant f
 - *"Make a dashboard for the kitchen with the lights, the oven and the temperature"*
 - *"Add a script that turns everything off when we leave"*
 - *"Save how the living room is now as a scene called Movie night"*
+- *"Make a switch group called Living room lights with the TV light and the sofa light"*
+- *"Show the hall relay switch as a light"* (a lamp behind a relay, so "turn on the hall lights" finds it)
 - *"Why does my garage automation fire twice?"*
 
 It **only proposes**: you see a preview of exactly what would change, and nothing is saved until you press
