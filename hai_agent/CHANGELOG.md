@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.0b3
+
+- **Done means done.** When HAI switches a light, a plug, a cover or a lock, it says "done" only once the device shows
+  the change; otherwise it says it *did not respond* or *did not change (still on)*.
+- **Many things at once.** *"How many lights are on?"*, *"what's the average temperature?"*, *"turn off the lights in
+  the living room"*, *"close all the blinds"*: one step each. Switching everything in a room or more than 20 things
+  asks you first.
+- **A fuller health check.** *"Any errors in Home Assistant?"*, *"why is Tuya not working?"*, *"is my Zigbee OK?"*,
+  *"when was my last backup?"*, *"is Whisper installed?"*: failed integrations, repairs, the Zigbee and Z-Wave networks,
+  Home Assistant's log (old errors told as old), add-ons and backups. HAI only reads them.
+- **Assist in one click.** Account → **Integrations** (the new name of *Alexa, Telegram & PWA*, tidied up) has an
+  **Assist** card: *Use HAI* makes HAI the agent of a voice assistant, *Switch back* undoes it.
+- **"Turn it off" means what HAI just told you about**, and a device's setting is found when you name both ("the TV's
+  internet").
+- Builder (PRO): a dashboard may use a custom card that is installed in your Home Assistant.
+
 ## 0.1.0b2
 
 - **Notifications on your phone from the HAI app.** In the HAI app's menu, switch on *Notifications*: HAI can then tell you there when a timer is up, a reminder fires, or when you ask ("send a notification to the HAI app: …"). Something you write in the app with no device named comes back to it. In Account, next to a linked phone, *HAI app on this phone* can be the person's default device. The words are encrypted to your phone and never stored by your provider. Your provider has to have it set up; on an iPhone it works in the installed app.

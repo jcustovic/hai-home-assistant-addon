@@ -26,7 +26,8 @@ Then ask: *"Is the kitchen light on?"*
 
 | Area | Examples |
 |---|---|
-| **Control** | *"Turn off all the lights downstairs"* · *"Set the bedroom to 21 degrees"* · *"Close the living room blinds halfway"* · *"Pokreni usisavač"* |
+| **Control** | *"Turn off the lights in the living room"* · *"Close all the blinds"* · *"Set the bedroom to 21 degrees"* · *"Close the living room blinds halfway"* · *"Pokreni usisavač"* |
+| **Many at once** | *"How many lights are on?"* · *"Which windows are open in the house?"* · *"What's the average temperature?"* · *"Which room is the coldest?"* |
 | **What's going on** | *"Which windows are open?"* · *"Who is home?"* · *"What's the temperature in the kids' room?"* |
 | **The past, and why** | *"When was the front door last opened?"* · *"How long was the heating on today?"* · *"Why did the hall light come on?"* · *"Why didn't the garden watering run?"* |
 | **Energy** | *"How much electricity did we use this month?"* · *"Which device used the most today?"* |
@@ -35,15 +36,20 @@ Then ask: *"Is the kitchen light on?"*
 | **Lists** | *"Add milk and eggs to the shopping list"* · *"What's on my to-do list?"* · *"Mark the milk done"* · *"Remove eggs"* (asks first) |
 | **Timers and messages** | *"Set a 10-minute timer and tell me on my phone"* · *"Remind me at 10pm to lock up"* · *"Send a notification to my phone: bins go out tomorrow"* |
 | **Checks and reports** | *"Remind me in 10 minutes if the oven is still on"* · *"Every Monday at 9am tell me if the bins aren't out"* · *"In 20 seconds tell me who is home"* · *"Every day at 4pm tell me how much electricity we used"* |
-| **Health** | *"Is anything broken?"* · *"Which batteries are low?"* · *"Are there any updates waiting?"* |
+| **Health** | *"Is anything broken?"* · *"Which batteries are low?"* · *"Are there any updates waiting?"* · *"Any errors in Home Assistant?"* · *"Why is Tuya not working?"* · *"Is my Zigbee OK?"* · *"When was my last backup?"* · *"Is Whisper installed?"* |
 | **Cameras** | *"Show me the garden camera"* · *"Pokaži mi ulazna vrata"* |
 | **Remember** | *"Remember that Anna is my wife"* · *"The office is the small room upstairs"* |
 
 **It asks first** before unlocking, disarming an alarm, opening a garage, gate or door, switching anything that
 sounds like a router, internet or power, disabling an automation, doing anything to a hob, oven or stove except
-switching it off, sending a message to someone else, and removing a list item. On the page, in the PWA and in
+switching it off, sending a message to someone else, removing a list item, and switching **everything** in a room or
+more than 20 things at once (it shows the list). On the page, in the PWA and in
 Telegram you press **Yes** or **No**; in Assist you say *"yes"* (or *"da"*, *"ja"*, *"oui"*…). Five minutes without
 an answer cancels it. It **never** restarts Home Assistant, installs updates or runs shell commands.
+
+**Done means done.** When HAI switches a light, a plug, a cover or a lock, it waits a moment (a few seconds at most)
+for the device to show the change before it says so. If the device did not respond, or stayed as it was (a FRITZ!Box
+refusing to block a device's internet, for example), HAI tells you: *"did not change (still on)"*.
 
 **Languages.** HAI answers in the language you write in. The questions and confirmations it writes itself are in all
 24 official EU languages.
@@ -66,7 +72,7 @@ an answer cancels it. It **never** restarts Home Assistant, installs updates or 
 | **Home** | Your rooms, devices and facts. Give something a nickname, fix its room, or hide it from the AI. **What the AI knows** shows the exact summary sent at the start of a chat; its size is a slider (a bigger one costs more with every message). |
 | **Reminders** | Your scheduled checks and reports: when each runs next, what happened last time, **Cancel**. |
 | **Builder** | Builder (PRO), when your provider has enabled it (below). |
-| **Account** | Your budget, linking your phone, Telegram and Alexa, support access, settings. |
+| **Account** | Your budget; **Integrations** (Assist, your phone, Telegram and Alexa); the connection and support access; settings. |
 
 ## Builder (PRO)
 
@@ -80,14 +86,17 @@ When your provider enables it, a smarter model builds things in Home Assistant f
 
 It **only proposes**: you see a preview of exactly what would change, and nothing is saved until you press
 **Approve**. What it made is labelled *HAI* in Home Assistant and can be undone or restored from the Builder tab.
-It never touches custom cards, blueprints, integrations or devices.
+It uses a custom dashboard card only when it is installed in your Home Assistant, and never touches blueprints,
+integrations or devices.
 
 ## In Home Assistant
 
 **Assist (text or voice).** Install the **HAI - Your home AI Agent** integration
 ([open it in HACS](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jcustovic&repository=hai-home-assistant-integration&category=integration))
 and restart Home Assistant. **Settings → Devices & services** shows it as **Discovered**: press **Add**, with nothing
-to type. Then choose it as the conversation agent of a voice assistant. Leave *Control Home Assistant* off, and turn
+to type. Then make HAI the conversation agent of a voice assistant: in HAI's page, **Account → Integrations →
+Assist → Use HAI** (only the agent changes, and *Switch back* undoes it), or in **Settings →
+Voice assistants**. Leave *Control Home Assistant* off, and turn
 off *Prefer handling commands locally* so every command goes through HAI's safety checks.
 
 **Automations.** The integration adds a second agent, **HAI - Your home AI Agent Read only**: it looks and answers,
@@ -134,7 +143,7 @@ actions:
 
 ## On your phone, Telegram and Alexa
 
-All three are optional and linked under **Account → Alexa, Telegram & PWA**; nothing is opened on your router.
+All three are optional and linked under **Account → Integrations**; nothing is opened on your router.
 
 - **The PWA**: a chat app for your phone's home screen. Open the address shown there **on the phone** (Safari on an
   iPhone), add it to the home screen and enter the code. Type or speak; answers can be read aloud with your phone's
@@ -162,8 +171,10 @@ and a slow model makes Alexa say "still working". The Builder keeps your provide
   the usage log, and facts you mark as not shared. All of it is in this add-on's data folder and in Home Assistant
   backups. **Uninstalling the add-on deletes it.**
 - **Goes to the AI provider:** your messages, a short summary of your home at the start of each chat, the devices and
-  facts a message is about with their current state (never tokens or picture addresses). **Home → What the AI knows**
-  shows exactly what.
+  facts a message is about with their current state (never tokens or picture addresses), and what HAI looks up to
+  answer you: for a health question, the names of failing integrations, add-ons and devices, open repairs, the first
+  line of each error in Home Assistant's log (addresses and anything that looks like a password or key removed) and
+  your backups' dates and sizes. **Home → What the AI knows** shows exactly what a message starts with.
 - **Passes through your provider (HAI Control), never stored:** Alexa, Telegram and PWA messages on their way, and the
   pages your provider's support sees while **support access** is open. Support access is only possible while you allow
   it (**Account → Connection → Allow support access**); a notice with an end button shows while it is open.
