@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.0b4
+
+- **Builder (PRO) on your phone.** When you link a phone, tick *Also allow Builder (PRO)* (off by default; a switch per
+  phone afterwards, yours alone). The HAI app then shows **Chat | Builder**: start a job, follow it, approve or reject
+  what it proposes, answer its questions. A phone sees only its own jobs. New things and changes to what the Builder
+  made can be approved on the phone; deleting, your own automations and dashboards are approved on the Builder tab.
+  With notifications on, you are told when a job is ready.
+- **A cheaper Builder.** It reads Home Assistant's best-practices guide once per job instead of once per message, keeps
+  it where the provider can cache it, and a follow-up ("change it to 15:31") starts from what the job just saved.
+- **"Who is at home?"** HAI knows your zones (home, work, school) and who is in which, without coordinates.
+- **Groups.** "Turn off the downstairs group" is judged by what is in it: a group holding a lock asks you first. The
+  Builder can make light, switch, fan, media player, sensor, event and calendar groups, and show a switch as a light or
+  a fan.
+- **Account → Usage** has charts, and the Builder's own figures when you have it. A refreshed page opens the tab you
+  were on. The Builder's lists are clean tables with filters and search.
+- **Support in your own Home Assistant** (off by default, only you can switch it on): during a support session you
+  opened, your provider can also see your Home Assistant; the Supervisor and add-ons stay closed.
+
 ## 0.1.0b3
 
 - **Done means done.** When HAI switches a light, a plug, a cover or a lock, it says "done" only once the device shows

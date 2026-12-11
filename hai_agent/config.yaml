@@ -3,7 +3,7 @@
 # hai-agent repository): the Supervisor uses `version` as the image tag, so `version` here changes only after
 # that image has been published.
 name: HAI - Your home AI Agent
-version: "0.1.0b3"
+version: "0.1.0b4"
 slug: hai_agent
 description: AI assistant for Home Assistant. Control your home in plain language, typed or by voice. Your home stays local.
 url: https://github.com/jcustovic/hai-home-assistant-addon
